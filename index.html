@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SheetReconcile Pro — 2-Sheet Fuzzy Match &amp; Dedupe</title>
+<meta name="description" content="SheetReconcile Pro is a spreadsheet add-on that reconciles two sheets with fuzzy name matching and removes near-duplicate rows.">
+<style>
+  :root { --navy:#0f2744; --green:#10b981; --slate:#1e293b; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif; color:#0f172a; background:#fff; line-height:1.6; }
+  header { background: var(--navy); color:#fff; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding: 16px 0; }
+  nav .brand { font-weight:700; font-size:18px; }
+  nav a { color:#cbd5e1; text-decoration:none; margin-left:18px; font-size:14px; }
+  nav a:hover { color:#fff; }
+  .hero { padding: 48px 0 56px; }
+  .hero h1 { font-size: 38px; margin: 0 0 12px; line-height:1.2; }
+  .hero p { font-size: 18px; color:#cbd5e1; max-width: 640px; margin: 0; }
+  .tag { display:inline-block; background:#16335a; color:#6ee7b7; font-size:13px; font-weight:600; padding:4px 10px; border-radius:999px; margin-bottom:16px; }
+  main section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 24px; margin: 0 0 16px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { border:1px solid var(--line); border-radius: 10px; padding: 18px; background: var(--bg); }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--slate); color: #fff; }
+  ol li, ul li { margin-bottom: 6px; }
+  .note { background:#fef3c7; border:1px solid #fcd34d; border-radius:8px; padding:12px 14px; font-size:14px; color:#78350f; }
+  footer { padding: 28px 0; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--slate); }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size: 0.92em; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">SheetReconcile Pro</div>
+      <div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#support">Support</a></div>
+    </nav>
+    <div class="hero">
+      <span class="tag">Spreadsheet add-on</span>
+      <h1>Reconcile two sheets, even when names don’t match exactly.</h1>
+      <p>Compare a bank statement with a ledger, or two vendor lists, and get a color-coded report of matched rows, amount differences and unmatched rows. Then clean up near-duplicate names in a single sheet.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>2-sheet reconciliation</h3>
+        <p>Pick Sheet A and Sheet B, choose the name, amount and optional date columns, and run. A new report tab (<code>Reconcile_MMDD_HHMM</code>) lists each pair with status <code>MATCHED</code>, <code>AMOUNT_DISCREPANCY</code>, <code>UNMATCHED_A</code> or <code>UNMATCHED_B</code>, plus the amount variance, text similarity and date difference. Your original sheets are not modified.</p>
+      </div>
+      <div class="card">
+        <h3>Korean &amp; English fuzzy name matching</h3>
+        <p>Names are normalized before comparison: corporate suffixes such as Inc, LLC, Ltd, Corp and (주), 주식회사, 유한회사 are ignored, as are store codes like #1042. Similarity combines edit distance and word overlap, so typos and partial names can still match. The default threshold is 72% and is adjustable from 50% to 100%.</p>
+      </div>
+      <div class="card">
+        <h3>Amount and date tolerance</h3>
+        <p>Set an amount tolerance (default 0.01). Pairs whose amounts differ slightly (up to 25% of the larger amount) are flagged as amount discrepancies instead of being left unmatched. An optional date window (default ±3 days) limits which rows can pair.</p>
+      </div>
+      <div class="card">
+        <h3>Smart fuzzy deduplication</h3>
+        <p>In one sheet, rows whose key column (name, company or email) is similar above a threshold (default 82%) are treated as duplicates. A new tab (<code>Deduped_MMDD_HHMM</code>) keeps the first row of each group. The source sheet is not modified.</p>
+      </div>
+      <div class="card">
+        <h3>Built-in sample data</h3>
+        <p>“Load [SAMPLE DATA] Tabs” inserts two fictional sample tabs so you can try reconciliation before using your own data.</p>
+      </div>
+      <div class="card">
+        <h3>Runs inside your spreadsheet</h3>
+        <p>Processing happens in the add-on’s script runtime attached to the spreadsheet you opened. The add-on only has access to that spreadsheet, and spreadsheet contents are not sent to any external server.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Free and Pro</h2>
+    <table>
+      <tr><th>Plan</th><th>Rows</th><th>Price</th><th>Card required</th></tr>
+      <tr><td>Free</td><td>Up to 100 rows per sheet for reconciliation; up to 100 rows for deduplication</td><td>Free</td><td>No</td></tr>
+      <tr><td>Pro</td><td>No row limit</td><td><a href="https://mesojun.gumroad.com/l/sheetreconcile-pro">$12 / month (Gumroad)</a></td><td>Yes, at checkout with the payment provider</td></tr>
+    </table>
+    <p style="color:#475569; font-size:14px;">Pro is activated by entering the license key you receive after purchase in the sidebar’s “Pro License” tab. If a sheet exceeds 100 rows on the Free plan, the add-on stops and shows a message instead of processing.</p>
+  </section>
+
+  <section>
+    <h2>How to use</h2>
+    <ol>
+      <li>Open a spreadsheet and choose <em>Extensions → SheetReconcile Pro → Open SheetReconcile Pro</em>.</li>
+      <li>On the <strong>Reconcile</strong> tab, select Sheet A and Sheet B and their key, amount and date columns. Adjust the fuzzy threshold, date window and amount tolerance if needed.</li>
+      <li>Click <strong>Run 1-Click Reconciliation</strong>. Review the new report tab; discrepancies and unmatched rows are listed first.</li>
+      <li>For duplicates, open the <strong>Smart Dedupe</strong> tab, choose the sheet and key column, and click <strong>Create Deduplicated Tab</strong>.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Important limits</h2>
+    <ul>
+      <li>Fuzzy matching is approximate. It can pair rows that are not the same transaction, or miss pairs that are. Always review the report.</li>
+      <li>SheetReconcile Pro is a data-comparison tool. It is not accounting, auditing, tax or legal advice.</li>
+    </ul>
+  </section>
+
+  <section id="support">
+    <h2>Support</h2>
+    <p>Support: via <a href="https://github.com/mesojun-jun/sheet-reconcile-pro/issues">GitHub Issues (mesojun-jun/sheet-reconcile-pro)</a>.</p>
+    <p>Please do not post spreadsheet contents, license keys or other sensitive data in a public issue.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a><br>
+    SheetReconcile Pro is an independent add-on and is not affiliated with or endorsed by Google.
+  </div>
+</footer>
+</body>
+</html>

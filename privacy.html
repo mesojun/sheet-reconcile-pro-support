@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — SheetReconcile Pro</title>
+<style>
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif; color:#0f172a; line-height:1.65; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 30px; margin: 8px 0 4px; }
+  h2 { font-size: 20px; margin: 28px 0 8px; }
+  .muted { color:#64748b; font-size: 14px; }
+  a { color:#1d4ed8; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:0.92em; }
+  nav a { margin-right: 14px; font-size: 14px; }
+  .box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">SheetReconcile Pro</a><a href="terms.html">Terms of Service</a></nav>
+  <h1>Privacy Policy</h1>
+  <p class="muted">SheetReconcile Pro · Last updated: December 21, 2026</p>
+
+  <p>This policy explains what data the SheetReconcile Pro spreadsheet add-on (“the add-on”) accesses, how it is used, and how you can delete it.</p>
+
+  <h2>1. Summary</h2>
+  <div class="box">
+    <ul>
+      <li>The add-on only accesses the spreadsheet it is opened in.</li>
+      <li>Your spreadsheet data is processed inside Google’s Apps Script runtime and is not sent to any external server, database, analytics service or advertising service.</li>
+      <li>The only external network request sends a Pro license key (plus the product or organization identifier configured in the add-on) to the payment provider to check whether the license is valid.</li>
+      <li>The add-on does not use your data to train AI models.</li>
+    </ul>
+  </div>
+
+  <h2>2. Spreadsheet access</h2>
+  <p>The add-on requests the permission <code>https://www.googleapis.com/auth/spreadsheets.currentonly</code>, which allows access only to the spreadsheet in which the add-on is used, not to your other files.</p>
+  <p>Within that spreadsheet, the add-on:</p>
+  <ul>
+    <li>reads sheet names and the header row of each sheet when the sidebar opens, so you can choose sheets and columns;</li>
+    <li>reads the selected sheets when you click “Run 1-Click Reconciliation” or “Create Deduplicated Tab”;</li>
+    <li>writes the results to a new tab (<code>Reconcile_…</code> or <code>Deduped_…</code>) in the same spreadsheet;</li>
+    <li>inserts two fictional sample tabs when you click “Load [SAMPLE DATA] Tabs”.</li>
+  </ul>
+  <p>The add-on also uses <code>https://www.googleapis.com/auth/script.container.ui</code> to show its menu and sidebar.</p>
+
+  <h2>3. Data that stays inside Google’s Apps Script runtime</h2>
+  <p>Reconciliation and deduplication are calculated by the add-on’s own code running in Google Apps Script. Spreadsheet contents are not transmitted to the developer or to any third party. The add-on does not use analytics or tracking, does not store spreadsheet data outside your spreadsheet, and does not use spreadsheet data for advertising or for training generalized AI or machine-learning models.</p>
+
+  <h2>4. License key verification (the only external request)</h2>
+  <p>The add-on uses <code>https://www.googleapis.com/auth/script.external_request</code> only for license verification. When you activate a Pro license key, and when a stored key is re-checked, the add-on sends:</p>
+  <ul>
+    <li>the license key you entered, and</li>
+    <li>the identifier of the Pro product or organization configured in the add-on,</li>
+  </ul>
+  <p>to one payment provider: Polar (<code>api.polar.sh</code>) or Gumroad (<code>api.gumroad.com</code>), depending on which provider is configured for the published version. No spreadsheet data is included in this request. The provider’s response (whether the license is valid) is used only to unlock Pro.</p>
+  <p>The add-on stores the license key, a true/false validity result and the time of the last check in Google Apps Script user properties for your account (<code>UserProperties</code>). A valid stored result is reused for up to 24 hours before the key is checked again. If the stored result is not valid, or no key is stored, the add-on does not reuse it as Pro.</p>
+  <p>Purchases are handled on the payment provider’s checkout page, outside the add-on. Payment details are collected by that provider under its own privacy policy; the add-on never receives your payment card details.</p>
+
+  <h2>5. Limited Use</h2>
+  <p>SheetReconcile Pro’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2>6. Data retention and deletion</h2>
+  <ul>
+    <li><strong>License key:</strong> open the sidebar, go to the “Pro License” tab and click “Deactivate Key”. This deletes the stored license key, validity result and check time from user properties.</li>
+    <li><strong>Uninstall:</strong> uninstalling the add-on removes it from your account. Report tabs and deduplicated tabs that the add-on created remain in your spreadsheet until you delete them yourself.</li>
+    <li><strong>Purchase records:</strong> records held by Polar or Gumroad for a purchase are governed by that provider’s policies; contact the provider for requests about those records.</li>
+  </ul>
+
+  <h2>7. Children</h2>
+  <p>The add-on is intended for business and personal productivity use and is not directed to children.</p>
+
+  <h2>8. Changes</h2>
+  <p>If this policy changes, the updated version will be posted on this page with a new “Last updated” date.</p>
+
+  <h2>9. Contact</h2>
+  <p>Support: via <a href="https://github.com/mesojun-jun/sheet-reconcile-pro/issues">GitHub Issues (mesojun-jun/sheet-reconcile-pro)</a>. Please do not post license keys or spreadsheet contents in a public issue.</p>
+</div>
+</body>
+</html>
