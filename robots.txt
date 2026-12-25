@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mesojun.github.io/sheet-reconcile-pro-support/sitemap.xml
