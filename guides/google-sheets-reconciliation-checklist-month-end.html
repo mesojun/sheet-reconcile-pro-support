@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Month-End Bank & Ledger Reconciliation Checklist for Google Sheets — SheetReconcile Pro</title>
+<meta name="description" content="A practical 7-step month-end bank and ledger reconciliation checklist for bookkeepers and small-business owners using Google Sheets, including tolerance rules, exception review and keeping financial rows inside the spreadsheet.">
+<link rel="canonical" href="https://mesojun.github.io/sheet-reconcile-pro-support/guides/google-sheets-reconciliation-checklist-month-end.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Month-End Bank & Ledger Reconciliation Checklist for Google Sheets — SheetReconcile Pro">
+<meta property="og:description" content="A practical 7-step month-end bank and ledger reconciliation checklist for bookkeepers and small-business owners using Google Sheets, including tolerance rules, exception review and keeping financial rows inside the spreadsheet.">
+<meta property="og:url" content="https://mesojun.github.io/sheet-reconcile-pro-support/guides/google-sheets-reconciliation-checklist-month-end.html">
+<meta property="og:image" content="https://mesojun.github.io/sheet-reconcile-pro-support/assets/sheetreconcile-pro-aha-15s.gif">
+<meta property="og:site_name" content="SheetReconcile Pro">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --navy:#0f2744; --green:#10b981; --slate:#1e293b; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif; color:#0f172a; background:#fff; line-height:1.65; }
+  header { background: var(--navy); color:#fff; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding: 16px 0; flex-wrap:wrap; gap:8px; }
+  nav .brand { font-weight:700; font-size:18px; color:#fff; text-decoration:none; }
+  nav a { color:#cbd5e1; text-decoration:none; margin-left:18px; font-size:14px; }
+  nav a:hover { color:#fff; }
+  .hero { padding: 36px 0 40px; }
+  .hero h1 { font-size: 34px; margin: 0 0 12px; line-height:1.2; }
+  .hero p { font-size: 18px; color:#cbd5e1; max-width: 680px; margin: 0; }
+  .tag { display:inline-block; background:#16335a; color:#6ee7b7; font-size:13px; font-weight:600; padding:4px 10px; border-radius:999px; margin-bottom:16px; }
+  main { padding: 8px 0 40px; }
+  main section { padding: 32px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 24px; margin: 0 0 16px; }
+  h3 { font-size: 18px; margin: 22px 0 8px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { border:1px solid var(--line); border-radius: 10px; padding: 18px; background: var(--bg); }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+  .card a.more { font-weight:600; font-size:14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--slate); color: #fff; }
+  ol li, ul li { margin-bottom: 6px; }
+  .note { background:#fef3c7; border:1px solid #fcd34d; border-radius:8px; padding:12px 14px; font-size:14px; color:#78350f; margin: 16px 0; }
+  pre { background:#0f172a; color:#e2e8f0; padding:14px 16px; border-radius:8px; overflow-x:auto; font-size:14px; line-height:1.5; }
+  figure { margin: 20px 0; }
+  figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:10px; display:block; }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .cta { background: var(--bg); border:1px solid var(--line); border-radius: 10px; padding: 20px; margin-top: 20px; }
+  .btn { display:inline-block; background: var(--navy); color:#fff; padding: 10px 16px; border-radius: 8px; text-decoration:none; font-weight:600; font-size: 14px; margin: 4px 8px 4px 0; }
+  .btn.alt { background:#fff; color: var(--navy); border:1px solid var(--navy); }
+  a { color:#1d4ed8; }
+  .crumb { font-size: 14px; color: var(--muted); margin: 20px 0 0; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--slate); }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size: 0.92em; }
+  pre code { background:none; padding:0; color:inherit; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Month-end bank and ledger reconciliation checklist for Google Sheets",
+  "description": "A seven-step month-end workflow for comparing a bank statement with a ledger in Google Sheets.",
+  "url": "https://mesojun.github.io/sheet-reconcile-pro-support/guides/google-sheets-reconciliation-checklist-month-end.html",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Freeze the period",
+      "text": "Export the bank statement and ledger for the same date range into separate tabs."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Keep the raw data untouched",
+      "text": "Duplicate both tabs and work on the copies."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Clean up duplicates and blanks",
+      "text": "Remove exact duplicate imports and empty rows, and review near-duplicate names."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Write down matching rules",
+      "text": "Record the amount tolerance, date window and name-matching rules."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Pair the rows",
+      "text": "Match bank rows to ledger rows by key, amount and date."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "Review exceptions in order",
+      "text": "Review amount discrepancies, then bank-only rows, then ledger-only rows."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "name": "Document and file",
+      "text": "Note each resolution, compare closing balances and save the report with the period."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../index.html">SheetReconcile Pro</a>
+      <div><a href="../index.html">Home</a><a href="./index.html">Guides</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../support.html">Support</a></div>
+    </nav>
+    <div class="hero">
+      <span class="tag">Checklist · Month-end close</span>
+      <h1>Month-end bank and ledger reconciliation checklist for Google Sheets</h1>
+      <p>Seven practical steps for bookkeepers and small-business owners: freeze the period, protect raw data, clean duplicates, set matching rules, pair rows, review exceptions and file the report.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<p class="crumb"><a href="./index.html">Guides</a> · <a href="../index.html">SheetReconcile Pro home</a></p>
+
+<section>
+  <h2>Before you start</h2>
+  <p>This checklist is a practical workflow for comparing a bank statement with your ledger in Google Sheets at month end. It is not accounting, tax or audit advice. Keep a copy of last month’s finished reconciliation so you can carry forward items that were still open.</p>
+</section>
+
+<section>
+  <h2>The 7-step checklist</h2>
+  <ol>
+    <li><strong>Freeze the period.</strong> Export the bank statement and the ledger for the same date range. Paste each into its own tab, and note the period in the tab names, for example <code>Bank_2026-12</code> and <code>Ledger_2026-12</code>.</li>
+    <li><strong>Keep the raw data untouched.</strong> Duplicate both tabs and work on the copies, so the original export stays available for checking.</li>
+    <li><strong>Clean up duplicates and blanks.</strong> Remove exact duplicate imports and empty rows. If names are written differently, review near-duplicates before deleting anything. See <a href="./remove-duplicates-google-sheets-without-formulas.html">remove duplicates without formulas</a>.</li>
+    <li><strong>Write down your matching rules.</strong> Record the amount tolerance (for example 0.01), the date window (for example ±3 days) and how names are compared. Use the same rules every month.</li>
+    <li><strong>Pair the rows.</strong> Match bank rows to ledger rows by key, amount and date, using formulas or a reconciliation tool. See <a href="./bank-statement-vs-invoice-reconciliation-google-sheets.html">bank statement vs invoice reconciliation</a>.</li>
+    <li><strong>Review exceptions in order.</strong> Start with amount discrepancies, then bank rows with no ledger entry (fees, interest, unrecorded payments), then ledger rows with no bank entry (outstanding checks, deposits in transit, timing differences). See <a href="./find-amount-discrepancies-two-sheets-google-sheets.html">find amount discrepancies between two tabs</a>.</li>
+    <li><strong>Document and file.</strong> Note the resolution of each exception, compare the closing balances, and save the report tab with the period in its name.</li>
+  </ol>
+  <table>
+    <tr><th>Step</th><th>Done when</th></tr>
+    <tr><td>1. Freeze the period</td><td>Both exports cover the same dates</td></tr>
+    <tr><td>2. Keep raw data</td><td>Original tabs are unchanged</td></tr>
+    <tr><td>3. Clean up</td><td>Duplicates and blanks are reviewed</td></tr>
+    <tr><td>4. Matching rules</td><td>Tolerance, date window and name rules are written down</td></tr>
+    <tr><td>5. Pair rows</td><td>Every row is matched, discrepant or unmatched</td></tr>
+    <tr><td>6. Review exceptions</td><td>Each exception has a note</td></tr>
+    <tr><td>7. Document and file</td><td>Report saved with the period</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Where SheetReconcile Pro fits</h2>
+  <p>Steps 3 and 5 can be done with the SheetReconcile Pro sidebar. Smart Dedupe writes cleaned rows to a new tab without changing the source, which supports step 2. Reconciliation writes a new <code>Reconcile_MMDD_HHMM</code> report tab with discrepancies and unmatched rows listed first, which supports steps 5 and 6.</p>
+  <figure>
+  <img src="../assets/sheetreconcile-pro-aha-15s.gif" width="960" height="540" alt="SheetReconcile Pro sidebar in Google Sheets reconciling two fictional [SAMPLE DATA] tabs and creating a deduplicated tab" loading="lazy">
+  <figcaption>15-second demo of SheetReconcile Pro in Google Sheets, using only fictional <code>[SAMPLE DATA]</code> tabs (<code>[SAMPLE] Bank_Statement</code> and <code>[SAMPLE] Accounting_Ledger</code>). Sped up from the original recording. No real financial data is shown.</figcaption>
+</figure>
+  <h3>Keeping financial rows inside Google Sheets</h3>
+  <p>SheetReconcile Pro is a Google Sheets Editor Add-on. It requests the <code>spreadsheets.currentonly</code> permission, so it can access only the spreadsheet it is opened in. Reconciliation and dedupe run inside that spreadsheet, and no spreadsheet rows are sent to an external server. The only optional external request is Pro license verification, which sends the license key to <code>api.gumroad.com/v2/licenses/verify</code> and includes no spreadsheet data. Details are in the <a href="../privacy.html">Privacy Policy</a>.</p>
+  <table>
+  <tr><th>Plan</th><th>Rows</th><th>Price</th></tr>
+  <tr><td>Free</td><td>Up to 100 rows per reconciliation or dedupe run</td><td>Free</td></tr>
+  <tr><td>Pro</td><td>Unlimited rows</td><td><a href="https://mesojun.gumroad.com/l/sheetreconcile-pro">$12 / month (Gumroad)</a></td></tr>
+</table>
+  <div class="cta">
+  <h3 style="margin-top:0;">Try it on fictional sample data</h3>
+  <p>Open the SheetReconcile Pro sidebar in a spreadsheet and click <strong>Load [SAMPLE DATA] Tabs</strong> to insert two fictional tabs, then run a reconciliation. The Free plan handles up to 100 rows per run. Pro ($12/month) removes the row limit.</p>
+  
+  <p style="margin-bottom:0;"><a class="btn" href="../index.html">See how SheetReconcile Pro works</a><a class="btn alt" href="https://mesojun.gumroad.com/l/sheetreconcile-pro">Pro — $12/month on Gumroad</a></p>
+</div>
+</section>
+
+<section>
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="./bank-statement-vs-invoice-reconciliation-google-sheets.html">How to reconcile a bank statement vs invoices in Google Sheets</a></li>
+    <li><a href="./remove-duplicates-google-sheets-without-formulas.html">Remove duplicates in Google Sheets without formulas</a></li>
+    <li><a href="./find-amount-discrepancies-two-sheets-google-sheets.html">Find amount discrepancies between two tabs in Google Sheets</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>SheetReconcile Pro is an independent add-on and is not affiliated with or endorsed by Google LLC. Google Sheets™ and Google Workspace™ are trademarks of Google LLC. SheetReconcile Pro is a data-comparison tool and does not provide accounting, tax, audit or legal advice.</p>
+    <p><a href="../index.html">Home</a> · <a href="./index.html">Guides</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Service</a> · <a href="../support.html">Support</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove Duplicates in Google Sheets Without Formulas (Keep First or Latest) — SheetReconcile Pro</title>
+<meta name="description" content="Remove duplicate rows in Google Sheets without formulas using Data cleanup, keep the first or latest record by sorting first, and compare that with SheetReconcile Pro Smart Dedupe, which groups similar names and writes results to a new tab.">
+<link rel="canonical" href="https://mesojun.github.io/sheet-reconcile-pro-support/guides/remove-duplicates-google-sheets-without-formulas.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Remove Duplicates in Google Sheets Without Formulas (Keep First or Latest) — SheetReconcile Pro">
+<meta property="og:description" content="Remove duplicate rows in Google Sheets without formulas using Data cleanup, keep the first or latest record by sorting first, and compare that with SheetReconcile Pro Smart Dedupe, which groups similar names and writes results to a new tab.">
+<meta property="og:url" content="https://mesojun.github.io/sheet-reconcile-pro-support/guides/remove-duplicates-google-sheets-without-formulas.html">
+<meta property="og:image" content="https://mesojun.github.io/sheet-reconcile-pro-support/assets/sheetreconcile-pro-aha-15s.gif">
+<meta property="og:site_name" content="SheetReconcile Pro">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --navy:#0f2744; --green:#10b981; --slate:#1e293b; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif; color:#0f172a; background:#fff; line-height:1.65; }
+  header { background: var(--navy); color:#fff; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding: 16px 0; flex-wrap:wrap; gap:8px; }
+  nav .brand { font-weight:700; font-size:18px; color:#fff; text-decoration:none; }
+  nav a { color:#cbd5e1; text-decoration:none; margin-left:18px; font-size:14px; }
+  nav a:hover { color:#fff; }
+  .hero { padding: 36px 0 40px; }
+  .hero h1 { font-size: 34px; margin: 0 0 12px; line-height:1.2; }
+  .hero p { font-size: 18px; color:#cbd5e1; max-width: 680px; margin: 0; }
+  .tag { display:inline-block; background:#16335a; color:#6ee7b7; font-size:13px; font-weight:600; padding:4px 10px; border-radius:999px; margin-bottom:16px; }
+  main { padding: 8px 0 40px; }
+  main section { padding: 32px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 24px; margin: 0 0 16px; }
+  h3 { font-size: 18px; margin: 22px 0 8px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { border:1px solid var(--line); border-radius: 10px; padding: 18px; background: var(--bg); }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+  .card a.more { font-weight:600; font-size:14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--slate); color: #fff; }
+  ol li, ul li { margin-bottom: 6px; }
+  .note { background:#fef3c7; border:1px solid #fcd34d; border-radius:8px; padding:12px 14px; font-size:14px; color:#78350f; margin: 16px 0; }
+  pre { background:#0f172a; color:#e2e8f0; padding:14px 16px; border-radius:8px; overflow-x:auto; font-size:14px; line-height:1.5; }
+  figure { margin: 20px 0; }
+  figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:10px; display:block; }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .cta { background: var(--bg); border:1px solid var(--line); border-radius: 10px; padding: 20px; margin-top: 20px; }
+  .btn { display:inline-block; background: var(--navy); color:#fff; padding: 10px 16px; border-radius: 8px; text-decoration:none; font-weight:600; font-size: 14px; margin: 4px 8px 4px 0; }
+  .btn.alt { background:#fff; color: var(--navy); border:1px solid var(--navy); }
+  a { color:#1d4ed8; }
+  .crumb { font-size: 14px; color: var(--muted); margin: 20px 0 0; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--slate); }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size: 0.92em; }
+  pre code { background:none; padding:0; color:inherit; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Remove duplicates in Google Sheets without formulas",
+  "description": "Remove exact duplicate rows with Data cleanup, keeping the first or latest occurrence, and review near-duplicate names in a separate output tab.",
+  "url": "https://mesojun.github.io/sheet-reconcile-pro-support/guides/remove-duplicates-google-sheets-without-formulas.html",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Copy the tab",
+      "text": "Duplicate the tab before removing rows, because Remove duplicates deletes rows in place."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose which record to keep",
+      "text": "To keep the latest record, sort by date newest first. To keep the first, leave the order as is."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Run Remove duplicates",
+      "text": "Select the range, choose Data > Data cleanup > Remove duplicates, pick the columns to compare and confirm."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Handle near-duplicates",
+      "text": "For names written differently, use similarity matching such as Smart Dedupe, which writes cleaned rows to a new tab and leaves the source unchanged."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Review",
+      "text": "Compare the result with the original data before deleting anything."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../index.html">SheetReconcile Pro</a>
+      <div><a href="../index.html">Home</a><a href="./index.html">Guides</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../support.html">Support</a></div>
+    </nav>
+    <div class="hero">
+      <span class="tag">Guide · Duplicate cleanup</span>
+      <h1>Remove duplicates in Google Sheets without formulas</h1>
+      <p>Use the built-in Data cleanup tool for exact duplicates, sort first to keep the latest record, and use similarity-based Smart Dedupe when names are written differently.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<p class="crumb"><a href="./index.html">Guides</a> · <a href="../index.html">SheetReconcile Pro home</a></p>
+
+<section>
+  <h2>Two different problems: exact duplicates and near-duplicates</h2>
+  <p><strong>Exact duplicates</strong> are rows whose values are identical, such as the same customer imported twice. <strong>Near-duplicates</strong> are rows that mean the same thing but are written differently, such as <code>ACME CORPORATION</code> and <code>Acme Corp.</code>, or <code>MORNING BEAN #1042</code> and <code>Morning Bean Coffee</code>. Built-in tools handle the first case well. The second case needs similarity matching.</p>
+</section>
+
+<section>
+  <h2>Built-in method: Data cleanup → Remove duplicates (no formulas)</h2>
+  <ol>
+    <li>Make a copy of the tab first (<em>right-click the tab → Duplicate</em>), because this tool deletes rows from the sheet you run it on.</li>
+    <li>Select the range, including the header row if there is one.</li>
+    <li>Choose <em>Data → Data cleanup → Remove duplicates</em>.</li>
+    <li>Tick <em>Data has header row</em> if needed, choose which columns to compare, and click <em>Remove duplicates</em>. Google Sheets reports how many duplicate rows were found and removed.</li>
+  </ol>
+  <h3>Keep the first or keep the latest?</h3>
+  <p>Remove duplicates keeps the first occurrence of each value in the current row order and deletes the later ones.</p>
+  <ul>
+    <li><strong>Keep first:</strong> run Remove duplicates as is.</li>
+    <li><strong>Keep latest:</strong> sort the data by date, newest first (<em>Data → Sort range</em>), and then run Remove duplicates. The newest row is now the first occurrence, so it is the one kept.</li>
+  </ul>
+  <p>Remove duplicates compares values as stored. Differences in case, spacing or spelling mean rows are not treated as duplicates.</p>
+  <div class="note"><strong>Undo matters:</strong> because rows are deleted in place, keep the duplicate copy or use version history if you need to recover removed rows.</div>
+</section>
+
+<section>
+  <h2>Smart Dedupe: similar keys, results in a new tab</h2>
+  <p>SheetReconcile Pro’s <strong>Smart Dedupe</strong> compares one key column (a name, company or email column) with fuzzy similarity. Rows whose key is similar at or above the threshold (default 82%, adjustable) are grouped as duplicates. It writes the cleaned rows to a new tab named <code>Deduped_MMDD_HHMM</code> and keeps the first row of each group. The source sheet is not modified, so you can compare the new tab with the original before deleting anything.</p>
+  <ol>
+    <li>Open the sidebar and choose the <strong>Smart Dedupe</strong> tab.</li>
+    <li>Select the target sheet and the key column.</li>
+    <li>Adjust the similarity threshold if needed. A higher value is stricter; a lower value groups more variations.</li>
+    <li>Click <strong>Create Deduplicated Tab</strong>. The sidebar reports the number of unique rows, removed fuzzy duplicates and groups.</li>
+    <li>Review the new tab against the source. If you want the latest record kept instead of the first, sort the source newest first before running, and work on a copy if the original order matters.</li>
+  </ol>
+  <figure>
+  <img src="../assets/sheetreconcile-pro-aha-15s.gif" width="960" height="540" alt="SheetReconcile Pro sidebar in Google Sheets reconciling two fictional [SAMPLE DATA] tabs and creating a deduplicated tab" loading="lazy">
+  <figcaption>15-second demo of SheetReconcile Pro in Google Sheets, using only fictional <code>[SAMPLE DATA]</code> tabs (<code>[SAMPLE] Bank_Statement</code> and <code>[SAMPLE] Accounting_Ledger</code>). Sped up from the original recording. No real financial data is shown.</figcaption>
+</figure>
+  <table>
+    <tr><th></th><th>Data cleanup → Remove duplicates</th><th>SheetReconcile Pro Smart Dedupe</th></tr>
+    <tr><td>Match type</td><td>Exact values</td><td>Exact and similar values in one key column</td></tr>
+    <tr><td>Where results go</td><td>Deletes rows in the selected range</td><td>New <code>Deduped_MMDD_HHMM</code> tab; source unchanged</td></tr>
+    <tr><td>Which row is kept</td><td>First occurrence in current order</td><td>First row of each similar group in current order</td></tr>
+    <tr><td>Formulas needed</td><td>None</td><td>None</td></tr>
+  </table>
+  <div class="note">Fuzzy grouping is approximate. Similar names can belong to different people or companies, so review the new tab before replacing your original data.</div>
+  <table>
+  <tr><th>Plan</th><th>Rows</th><th>Price</th></tr>
+  <tr><td>Free</td><td>Up to 100 rows per reconciliation or dedupe run</td><td>Free</td></tr>
+  <tr><td>Pro</td><td>Unlimited rows</td><td><a href="https://mesojun.gumroad.com/l/sheetreconcile-pro">$12 / month (Gumroad)</a></td></tr>
+</table>
+  <p>SheetReconcile Pro is a Google Sheets Editor Add-on. It requests the <code>spreadsheets.currentonly</code> permission, so it can access only the spreadsheet it is opened in. Reconciliation and dedupe run inside that spreadsheet, and no spreadsheet rows are sent to an external server. The only optional external request is Pro license verification, which sends the license key to <code>api.gumroad.com/v2/licenses/verify</code> and includes no spreadsheet data. Details are in the <a href="../privacy.html">Privacy Policy</a>.</p>
+  <div class="cta">
+  <h3 style="margin-top:0;">Try it on fictional sample data</h3>
+  <p>Open the SheetReconcile Pro sidebar in a spreadsheet and click <strong>Load [SAMPLE DATA] Tabs</strong> to insert two fictional tabs, then run a reconciliation. The Free plan handles up to 100 rows per run. Pro ($12/month) removes the row limit.</p>
+  
+  <p style="margin-bottom:0;"><a class="btn" href="../index.html">See how SheetReconcile Pro works</a><a class="btn alt" href="https://mesojun.gumroad.com/l/sheetreconcile-pro">Pro — $12/month on Gumroad</a></p>
+</div>
+</section>
+
+<section>
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="./bank-statement-vs-invoice-reconciliation-google-sheets.html">How to reconcile a bank statement vs invoices in Google Sheets</a></li>
+    <li><a href="./find-amount-discrepancies-two-sheets-google-sheets.html">Find amount discrepancies between two tabs in Google Sheets</a></li>
+    <li><a href="./google-sheets-reconciliation-checklist-month-end.html">Month-end bank and ledger reconciliation checklist</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>SheetReconcile Pro is an independent add-on and is not affiliated with or endorsed by Google LLC. Google Sheets™ and Google Workspace™ are trademarks of Google LLC. SheetReconcile Pro is a data-comparison tool and does not provide accounting, tax, audit or legal advice.</p>
+    <p><a href="../index.html">Home</a> · <a href="./index.html">Guides</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Service</a> · <a href="../support.html">Support</a></p>
+  </div>
+</footer>
+</body>
+</html>

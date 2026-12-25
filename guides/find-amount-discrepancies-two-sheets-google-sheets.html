@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Amount Discrepancies Between Two Tabs in Google Sheets — SheetReconcile Pro</title>
+<meta name="description" content="Find amount discrepancies between two tabs in Google Sheets with a tolerance test ABS(a-b) <= tolerance, look up matching keys with XLOOKUP, and review color-coded Matched, Discrepancy and Unmatched rows.">
+<link rel="canonical" href="https://mesojun.github.io/sheet-reconcile-pro-support/guides/find-amount-discrepancies-two-sheets-google-sheets.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Find Amount Discrepancies Between Two Tabs in Google Sheets — SheetReconcile Pro">
+<meta property="og:description" content="Find amount discrepancies between two tabs in Google Sheets with a tolerance test ABS(a-b) <= tolerance, look up matching keys with XLOOKUP, and review color-coded Matched, Discrepancy and Unmatched rows.">
+<meta property="og:url" content="https://mesojun.github.io/sheet-reconcile-pro-support/guides/find-amount-discrepancies-two-sheets-google-sheets.html">
+<meta property="og:image" content="https://mesojun.github.io/sheet-reconcile-pro-support/assets/sheetreconcile-pro-aha-15s.gif">
+<meta property="og:site_name" content="SheetReconcile Pro">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --navy:#0f2744; --green:#10b981; --slate:#1e293b; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif; color:#0f172a; background:#fff; line-height:1.65; }
+  header { background: var(--navy); color:#fff; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding: 16px 0; flex-wrap:wrap; gap:8px; }
+  nav .brand { font-weight:700; font-size:18px; color:#fff; text-decoration:none; }
+  nav a { color:#cbd5e1; text-decoration:none; margin-left:18px; font-size:14px; }
+  nav a:hover { color:#fff; }
+  .hero { padding: 36px 0 40px; }
+  .hero h1 { font-size: 34px; margin: 0 0 12px; line-height:1.2; }
+  .hero p { font-size: 18px; color:#cbd5e1; max-width: 680px; margin: 0; }
+  .tag { display:inline-block; background:#16335a; color:#6ee7b7; font-size:13px; font-weight:600; padding:4px 10px; border-radius:999px; margin-bottom:16px; }
+  main { padding: 8px 0 40px; }
+  main section { padding: 32px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 24px; margin: 0 0 16px; }
+  h3 { font-size: 18px; margin: 22px 0 8px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { border:1px solid var(--line); border-radius: 10px; padding: 18px; background: var(--bg); }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+  .card a.more { font-weight:600; font-size:14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--slate); color: #fff; }
+  ol li, ul li { margin-bottom: 6px; }
+  .note { background:#fef3c7; border:1px solid #fcd34d; border-radius:8px; padding:12px 14px; font-size:14px; color:#78350f; margin: 16px 0; }
+  pre { background:#0f172a; color:#e2e8f0; padding:14px 16px; border-radius:8px; overflow-x:auto; font-size:14px; line-height:1.5; }
+  figure { margin: 20px 0; }
+  figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:10px; display:block; }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .cta { background: var(--bg); border:1px solid var(--line); border-radius: 10px; padding: 20px; margin-top: 20px; }
+  .btn { display:inline-block; background: var(--navy); color:#fff; padding: 10px 16px; border-radius: 8px; text-decoration:none; font-weight:600; font-size: 14px; margin: 4px 8px 4px 0; }
+  .btn.alt { background:#fff; color: var(--navy); border:1px solid var(--navy); }
+  a { color:#1d4ed8; }
+  .crumb { font-size: 14px; color: var(--muted); margin: 20px 0 0; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--slate); }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size: 0.92em; }
+  pre code { background:none; padding:0; color:inherit; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Find amount discrepancies between two tabs in Google Sheets",
+  "description": "Compare amounts for matching keys across two tabs with a tolerance test and review color-coded statuses.",
+  "url": "https://mesojun.github.io/sheet-reconcile-pro-support/guides/find-amount-discrepancies-two-sheets-google-sheets.html",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Choose a tolerance",
+      "text": "Store the allowed difference, such as 0.01, in one cell."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Look up the other tab's amount",
+      "text": "Use XLOOKUP on the key column to bring the matching amount from the second tab."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Apply the tolerance test",
+      "text": "Label each row MATCHED when ABS(a-b) <= tolerance, DISCREPANCY when the difference is larger, and UNMATCHED when no key is found."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Check the other direction",
+      "text": "Look up each key of the second tab in the first tab to find rows missing from the first tab."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Color-code and review",
+      "text": "Use conditional formatting for MATCHED, DISCREPANCY and UNMATCHED, then review discrepancies first."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../index.html">SheetReconcile Pro</a>
+      <div><a href="../index.html">Home</a><a href="./index.html">Guides</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../support.html">Support</a></div>
+    </nav>
+    <div class="hero">
+      <span class="tag">Guide · Amount differences</span>
+      <h1>Find amount discrepancies between two tabs in Google Sheets</h1>
+      <p>A tolerance-based walkthrough with ABS(a-b) <= tolerance, XLOOKUP and conditional formatting, plus a color-coded report workflow for matched, discrepant and unmatched rows.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<p class="crumb"><a href="./index.html">Guides</a> · <a href="../index.html">SheetReconcile Pro home</a></p>
+
+<section>
+  <h2>Set up the two tabs</h2>
+  <p>Put both lists in the same spreadsheet, for example a tab named <code>Ledger</code> and a tab named <code>Statement</code>. Give each a key column that identifies the transaction or counterparty, and an amount column. Add a header row to both.</p>
+</section>
+
+<section>
+  <h2>Tolerance-based matching with formulas</h2>
+  <ol>
+    <li><strong>Choose a tolerance.</strong> Put it in a single cell, for example <code>Settings!B1 = 0.01</code>, so every formula uses the same value.</li>
+    <li><strong>Bring the other tab’s amount next to each row.</strong> On <code>Ledger</code>, with the key in column A:
+      <pre><code>=XLOOKUP(A2, Statement!A:A, Statement!C:C, "NOT FOUND")</code></pre></li>
+    <li><strong>Calculate the difference.</strong> If the ledger amount is in <code>C2</code> and the looked-up statement amount is in <code>D2</code>:
+      <pre><code>=IF(D2="NOT FOUND", "", C2-D2)</code></pre></li>
+    <li><strong>Label each row with the tolerance test</strong> <code>ABS(a-b)&lt;=tolerance</code>:
+      <pre><code>=IF(D2="NOT FOUND", "UNMATCHED",
+   IF(ABS(C2-D2)&lt;=Settings!$B$1, "MATCHED", "DISCREPANCY"))</code></pre></li>
+    <li><strong>Find rows that exist only on the other tab.</strong> On <code>Statement</code>, look up each key in <code>Ledger</code> and flag <code>NOT FOUND</code>.</li>
+  </ol>
+  <h3>Color-coded review with conditional formatting</h3>
+  <p>Select the status column and add three conditional formatting rules (<em>Format → Conditional formatting</em>):</p>
+  <ul>
+    <li>Text is exactly <code>MATCHED</code>: green fill</li>
+    <li>Text is exactly <code>DISCREPANCY</code>: amber fill</li>
+    <li>Text is exactly <code>UNMATCHED</code>: red fill</li>
+  </ul>
+  <p>Then work through amber rows first (same key, different amount), then red rows (missing on one side). Record what you find next to each row so the review can be checked later.</p>
+  <div class="note"><strong>Limits of exact keys:</strong> this method only pairs rows whose keys are identical. If one tab says <code>CloudHost Services Inc.</code> and the other says <code>CloudHost Services</code>, the lookup returns <code>NOT FOUND</code> even when the amounts agree.</div>
+</section>
+
+<section>
+  <h2>Doing the same comparison with SheetReconcile Pro</h2>
+  <p>SheetReconcile Pro compares the two tabs and writes a new report tab <code>Reconcile_MMDD_HHMM</code>. It uses the same idea as the tolerance test: amounts within the amount tolerance (default 0.01) count as matched. Pairs whose amounts differ by more than the tolerance, but by no more than 25% of the larger amount, are labeled <code>AMOUNT_DISCREPANCY</code>. Rows with no pair are labeled <code>UNMATCHED_A</code> or <code>UNMATCHED_B</code>. Because names are compared with fuzzy similarity, small spelling differences can still pair.</p>
+  <table>
+    <tr><th>Report status</th><th>Review meaning</th><th>Color</th></tr>
+    <tr><td><code>AMOUNT_DISCREPANCY</code></td><td>Paired, amounts differ beyond the tolerance. Listed first.</td><td>Amber</td></tr>
+    <tr><td><code>UNMATCHED_A</code></td><td>Row exists only in the first tab</td><td>Red</td></tr>
+    <tr><td><code>UNMATCHED_B</code></td><td>Row exists only in the second tab</td><td>Red</td></tr>
+    <tr><td><code>MATCHED</code></td><td>Paired, amounts agree within the tolerance</td><td>Green</td></tr>
+  </table>
+  <p>Each report row shows the source row numbers, keys, dates, amounts, the variance (A−B), text similarity and date difference in days, so you can see why a pair was made. The original tabs are not modified.</p>
+  <figure>
+  <img src="../assets/sheetreconcile-pro-aha-15s.gif" width="960" height="540" alt="SheetReconcile Pro sidebar in Google Sheets reconciling two fictional [SAMPLE DATA] tabs and creating a deduplicated tab" loading="lazy">
+  <figcaption>15-second demo of SheetReconcile Pro in Google Sheets, using only fictional <code>[SAMPLE DATA]</code> tabs (<code>[SAMPLE] Bank_Statement</code> and <code>[SAMPLE] Accounting_Ledger</code>). Sped up from the original recording. No real financial data is shown.</figcaption>
+</figure>
+  <div class="note">Fuzzy matching is approximate and pairs rows one-to-one. Always review discrepancies and unmatched rows against your source documents.</div>
+  <table>
+  <tr><th>Plan</th><th>Rows</th><th>Price</th></tr>
+  <tr><td>Free</td><td>Up to 100 rows per reconciliation or dedupe run</td><td>Free</td></tr>
+  <tr><td>Pro</td><td>Unlimited rows</td><td><a href="https://mesojun.gumroad.com/l/sheetreconcile-pro">$12 / month (Gumroad)</a></td></tr>
+</table>
+  <p>SheetReconcile Pro is a Google Sheets Editor Add-on. It requests the <code>spreadsheets.currentonly</code> permission, so it can access only the spreadsheet it is opened in. Reconciliation and dedupe run inside that spreadsheet, and no spreadsheet rows are sent to an external server. The only optional external request is Pro license verification, which sends the license key to <code>api.gumroad.com/v2/licenses/verify</code> and includes no spreadsheet data. Details are in the <a href="../privacy.html">Privacy Policy</a>.</p>
+  <div class="cta">
+  <h3 style="margin-top:0;">Try it on fictional sample data</h3>
+  <p>Open the SheetReconcile Pro sidebar in a spreadsheet and click <strong>Load [SAMPLE DATA] Tabs</strong> to insert two fictional tabs, then run a reconciliation. The Free plan handles up to 100 rows per run. Pro ($12/month) removes the row limit.</p>
+  
+  <p style="margin-bottom:0;"><a class="btn" href="../index.html">See how SheetReconcile Pro works</a><a class="btn alt" href="https://mesojun.gumroad.com/l/sheetreconcile-pro">Pro — $12/month on Gumroad</a></p>
+</div>
+</section>
+
+<section>
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="./bank-statement-vs-invoice-reconciliation-google-sheets.html">How to reconcile a bank statement vs invoices in Google Sheets</a></li>
+    <li><a href="./remove-duplicates-google-sheets-without-formulas.html">Remove duplicates in Google Sheets without formulas</a></li>
+    <li><a href="./google-sheets-reconciliation-checklist-month-end.html">Month-end bank and ledger reconciliation checklist</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>SheetReconcile Pro is an independent add-on and is not affiliated with or endorsed by Google LLC. Google Sheets™ and Google Workspace™ are trademarks of Google LLC. SheetReconcile Pro is a data-comparison tool and does not provide accounting, tax, audit or legal advice.</p>
+    <p><a href="../index.html">Home</a> · <a href="./index.html">Guides</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Service</a> · <a href="../support.html">Support</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Reconcile Bank Statement vs Invoices in Google Sheets — SheetReconcile Pro</title>
+<meta name="description" content="How to reconcile a bank statement against invoices in Google Sheets with XLOOKUP or VLOOKUP and an amount tolerance check, how to handle rounding, partial payments and date offsets, and how SheetReconcile Pro automates the comparison.">
+<link rel="canonical" href="https://mesojun.github.io/sheet-reconcile-pro-support/guides/bank-statement-vs-invoice-reconciliation-google-sheets.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Reconcile Bank Statement vs Invoices in Google Sheets — SheetReconcile Pro">
+<meta property="og:description" content="How to reconcile a bank statement against invoices in Google Sheets with XLOOKUP or VLOOKUP and an amount tolerance check, how to handle rounding, partial payments and date offsets, and how SheetReconcile Pro automates the comparison.">
+<meta property="og:url" content="https://mesojun.github.io/sheet-reconcile-pro-support/guides/bank-statement-vs-invoice-reconciliation-google-sheets.html">
+<meta property="og:image" content="https://mesojun.github.io/sheet-reconcile-pro-support/assets/sheetreconcile-pro-aha-15s.gif">
+<meta property="og:site_name" content="SheetReconcile Pro">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --navy:#0f2744; --green:#10b981; --slate:#1e293b; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif; color:#0f172a; background:#fff; line-height:1.65; }
+  header { background: var(--navy); color:#fff; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding: 16px 0; flex-wrap:wrap; gap:8px; }
+  nav .brand { font-weight:700; font-size:18px; color:#fff; text-decoration:none; }
+  nav a { color:#cbd5e1; text-decoration:none; margin-left:18px; font-size:14px; }
+  nav a:hover { color:#fff; }
+  .hero { padding: 36px 0 40px; }
+  .hero h1 { font-size: 34px; margin: 0 0 12px; line-height:1.2; }
+  .hero p { font-size: 18px; color:#cbd5e1; max-width: 680px; margin: 0; }
+  .tag { display:inline-block; background:#16335a; color:#6ee7b7; font-size:13px; font-weight:600; padding:4px 10px; border-radius:999px; margin-bottom:16px; }
+  main { padding: 8px 0 40px; }
+  main section { padding: 32px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 24px; margin: 0 0 16px; }
+  h3 { font-size: 18px; margin: 22px 0 8px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { border:1px solid var(--line); border-radius: 10px; padding: 18px; background: var(--bg); }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+  .card a.more { font-weight:600; font-size:14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--slate); color: #fff; }
+  ol li, ul li { margin-bottom: 6px; }
+  .note { background:#fef3c7; border:1px solid #fcd34d; border-radius:8px; padding:12px 14px; font-size:14px; color:#78350f; margin: 16px 0; }
+  pre { background:#0f172a; color:#e2e8f0; padding:14px 16px; border-radius:8px; overflow-x:auto; font-size:14px; line-height:1.5; }
+  figure { margin: 20px 0; }
+  figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:10px; display:block; }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .cta { background: var(--bg); border:1px solid var(--line); border-radius: 10px; padding: 20px; margin-top: 20px; }
+  .btn { display:inline-block; background: var(--navy); color:#fff; padding: 10px 16px; border-radius: 8px; text-decoration:none; font-weight:600; font-size: 14px; margin: 4px 8px 4px 0; }
+  .btn.alt { background:#fff; color: var(--navy); border:1px solid var(--navy); }
+  a { color:#1d4ed8; }
+  .crumb { font-size: 14px; color: var(--muted); margin: 20px 0 0; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--slate); }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size: 0.92em; }
+  pre code { background:none; padding:0; color:inherit; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to reconcile a bank statement vs invoices in Google Sheets",
+  "description": "Pair bank transactions with invoices using lookup formulas and an amount tolerance, then review exceptions.",
+  "url": "https://mesojun.github.io/sheet-reconcile-pro-support/guides/bank-statement-vs-invoice-reconciliation-google-sheets.html",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Normalize names",
+      "text": "Trim spaces and standardize case in a helper column on both tabs so exact lookups can match."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Look up the invoice amount",
+      "text": "Use XLOOKUP or VLOOKUP to find the invoice amount for each bank row, returning NOT FOUND when there is no match."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Apply an amount tolerance",
+      "text": "Compare the bank amount with the looked-up invoice amount using ABS(bank-invoice) <= tolerance and label each row MATCHED, AMOUNT DIFFERS or UNMATCHED."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Check the other direction",
+      "text": "Look up each invoice in the bank tab to find invoices with no bank transaction."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Review exceptions",
+      "text": "Filter for amount differences and unmatched rows and check them against the source documents."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../index.html">SheetReconcile Pro</a>
+      <div><a href="../index.html">Home</a><a href="./index.html">Guides</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../support.html">Support</a></div>
+    </nav>
+    <div class="hero">
+      <span class="tag">Guide · Reconciliation</span>
+      <h1>How to reconcile a bank statement vs invoices in Google Sheets</h1>
+      <p>A step-by-step manual method with XLOOKUP or VLOOKUP and an amount tolerance check, the edge cases that break it, and a sidebar workflow that compares both tabs inside your spreadsheet.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<p class="crumb"><a href="./index.html">Guides</a> · <a href="../index.html">SheetReconcile Pro home</a></p>
+
+<section>
+  <h2>What “reconciled” means here</h2>
+  <p>Reconciling a bank statement against invoices means pairing each bank transaction with the invoice (or ledger entry) it pays, then listing three kinds of exceptions: amounts that differ, bank rows with no invoice, and invoices with no bank row. The hard part is rarely the arithmetic. It is that the same counterparty is written differently in each list, for example <code>ACME CORPORATION</code> on the bank side and <code>Acme Corp.</code> on the invoice side.</p>
+  <p>This guide uses two tabs in one spreadsheet:</p>
+  <ul>
+    <li><strong>Bank</strong>: columns <code>A Date</code>, <code>B Description</code>, <code>C Amount</code></li>
+    <li><strong>Invoices</strong>: columns <code>A Invoice_Date</code>, <code>B Counterparty</code>, <code>C Total_Amount</code></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Manual method: XLOOKUP or VLOOKUP plus a tolerance check</h2>
+  <ol>
+    <li><strong>Normalize names first.</strong> Lookups match text exactly, so trim spaces and make case consistent. In a helper column next to each list, use <code>=UPPER(TRIM(B2))</code>. Optionally remove suffixes with nested <code>SUBSTITUTE</code> calls, for example <code>=SUBSTITUTE(UPPER(TRIM(B2))," INC.","")</code>.</li>
+    <li><strong>Look up the invoice amount for each bank row.</strong> With the normalized bank name in <code>D2</code> and normalized invoice names in <code>Invoices!D:D</code>:
+      <pre><code>=XLOOKUP(D2, Invoices!D:D, Invoices!C:C, "NOT FOUND")</code></pre>
+      The VLOOKUP equivalent, if the lookup column is the first column of the range, is:
+      <pre><code>=IFERROR(VLOOKUP(D2, Invoices!D:E, 2, FALSE), "NOT FOUND")</code></pre></li>
+    <li><strong>Apply an amount tolerance.</strong> Put the looked-up invoice amount in <code>E2</code> and compare it with the bank amount in <code>C2</code>, allowing a small rounding difference such as 0.01:
+      <pre><code>=IF(E2="NOT FOUND", "UNMATCHED",
+   IF(ABS(C2-E2)&lt;=0.01, "MATCHED", "AMOUNT DIFFERS"))</code></pre></li>
+    <li><strong>Check the other direction.</strong> Invoices that never appear on the bank statement will not show up in the steps above. Add a lookup on the Invoices tab that searches the bank names, and flag <code>NOT FOUND</code> rows as unpaid or missing.</li>
+    <li><strong>Filter and review.</strong> Filter the status column for <code>AMOUNT DIFFERS</code>, <code>UNMATCHED</code> and <code>NOT FOUND</code>, and investigate each exception against the source documents.</li>
+  </ol>
+  <div class="note"><strong>Watch for duplicate keys:</strong> <code>XLOOKUP</code> and <code>VLOOKUP</code> return only the first matching row. If the same counterparty appears more than once, for example two invoices from one vendor, the lookup can pair the wrong rows. Add a second key such as invoice number, or check repeated names by hand.</div>
+</section>
+
+<section>
+  <h2>Common edge cases</h2>
+  <h3>Rounding variance</h3>
+  <p>Currency conversions, tax rounding and fees can make two amounts differ by a cent or two. A tolerance test such as <code>ABS(bank-invoice)&lt;=0.01</code> treats those as matched. Pick the tolerance deliberately and write it down, so the same rule is used every month.</p>
+  <h3>Partial matches and partial payments</h3>
+  <p>One bank deposit can pay several invoices, or one invoice can be paid in two installments. A row-to-row lookup cannot split or combine amounts. Flag these rows, and compare the sum of the related invoices with the deposit using <code>SUMIF</code> on the counterparty.</p>
+  <h3>Date offsets</h3>
+  <p>An invoice dated the 30th may clear the bank on the 2nd of the next month. Exact date matching fails in that case. Compare dates with a window, for example <code>ABS(bank_date-invoice_date)&lt;=3</code>, and treat anything outside the window as a separate review item.</p>
+  <h3>Names that don’t match exactly</h3>
+  <p>Typos, store numbers such as <code>#1042</code>, and corporate suffixes (<code>Inc</code>, <code>LLC</code>, <code>Ltd</code>, <code>(주)</code>) break exact lookups. Helper columns can clean some of these, but every new variation needs another rule.</p>
+</section>
+
+<section>
+  <h2>How SheetReconcile Pro automates the comparison</h2>
+  <p>SheetReconcile Pro is a Google Sheets Editor Add-on that compares two tabs inside the spreadsheet you have open and writes the result to a new report tab named <code>Reconcile_MMDD_HHMM</code>. Your original tabs are not modified.</p>
+  <ol>
+    <li>Open the sidebar and, on the <strong>Reconcile</strong> tab, choose the bank tab as Sheet A and the invoice tab as Sheet B.</li>
+    <li>Select the name, amount and optional date columns for each tab.</li>
+    <li>Adjust the fuzzy threshold (default 72%), the date window (default ±3 days) and the amount tolerance (default 0.01) if needed.</li>
+    <li>Click <strong>Run 1-Click Reconciliation</strong> and review the report.</li>
+  </ol>
+  <figure>
+  <img src="../assets/sheetreconcile-pro-aha-15s.gif" width="960" height="540" alt="SheetReconcile Pro sidebar in Google Sheets reconciling two fictional [SAMPLE DATA] tabs and creating a deduplicated tab" loading="lazy">
+  <figcaption>15-second demo of SheetReconcile Pro in Google Sheets, using only fictional <code>[SAMPLE DATA]</code> tabs (<code>[SAMPLE] Bank_Statement</code> and <code>[SAMPLE] Accounting_Ledger</code>). Sped up from the original recording. No real financial data is shown.</figcaption>
+</figure>
+  <p>The report lists each pair with a status:</p>
+  <table>
+    <tr><th>Status</th><th>Meaning</th><th>Color in report</th></tr>
+    <tr><td><code>AMOUNT_DISCREPANCY</code></td><td>Names were paired, but the amounts differ by more than the tolerance (and by no more than 25% of the larger amount)</td><td>Amber</td></tr>
+    <tr><td><code>UNMATCHED_A</code> / <code>UNMATCHED_B</code></td><td>A row in the bank tab or the invoice tab has no pair</td><td>Red</td></tr>
+    <tr><td><code>MATCHED</code></td><td>Names were paired and amounts agree within the tolerance</td><td>Green</td></tr>
+  </table>
+  <p>Names are normalized before comparison: corporate suffixes and store codes are ignored, and similarity combines edit distance and word overlap, so small spelling differences can still pair. Each row is paired at most once. Discrepancies and unmatched rows are listed first, and each pair shows the amount variance, text similarity and date difference.</p>
+  <div class="note">Fuzzy matching is approximate. It can pair rows that are not the same transaction, or miss pairs that are, and it does not split one payment across several invoices. Always review the report.</div>
+  <table>
+  <tr><th>Plan</th><th>Rows</th><th>Price</th></tr>
+  <tr><td>Free</td><td>Up to 100 rows per reconciliation or dedupe run</td><td>Free</td></tr>
+  <tr><td>Pro</td><td>Unlimited rows</td><td><a href="https://mesojun.gumroad.com/l/sheetreconcile-pro">$12 / month (Gumroad)</a></td></tr>
+</table>
+  <p>SheetReconcile Pro is a Google Sheets Editor Add-on. It requests the <code>spreadsheets.currentonly</code> permission, so it can access only the spreadsheet it is opened in. Reconciliation and dedupe run inside that spreadsheet, and no spreadsheet rows are sent to an external server. The only optional external request is Pro license verification, which sends the license key to <code>api.gumroad.com/v2/licenses/verify</code> and includes no spreadsheet data. Details are in the <a href="../privacy.html">Privacy Policy</a>.</p>
+  <div class="cta">
+  <h3 style="margin-top:0;">Try it on fictional sample data</h3>
+  <p>Open the SheetReconcile Pro sidebar in a spreadsheet and click <strong>Load [SAMPLE DATA] Tabs</strong> to insert two fictional tabs, then run a reconciliation. The Free plan handles up to 100 rows per run. Pro ($12/month) removes the row limit.</p>
+  
+  <p style="margin-bottom:0;"><a class="btn" href="../index.html">See how SheetReconcile Pro works</a><a class="btn alt" href="https://mesojun.gumroad.com/l/sheetreconcile-pro">Pro — $12/month on Gumroad</a></p>
+</div>
+</section>
+
+<section>
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="./find-amount-discrepancies-two-sheets-google-sheets.html">Find amount discrepancies between two tabs in Google Sheets</a></li>
+    <li><a href="./remove-duplicates-google-sheets-without-formulas.html">Remove duplicates in Google Sheets without formulas</a></li>
+    <li><a href="./google-sheets-reconciliation-checklist-month-end.html">Month-end bank and ledger reconciliation checklist</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>SheetReconcile Pro is an independent add-on and is not affiliated with or endorsed by Google LLC. Google Sheets™ and Google Workspace™ are trademarks of Google LLC. SheetReconcile Pro is a data-comparison tool and does not provide accounting, tax, audit or legal advice.</p>
+    <p><a href="../index.html">Home</a> · <a href="./index.html">Guides</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Service</a> · <a href="../support.html">Support</a></p>
+  </div>
+</footer>
+</body>
+</html>
